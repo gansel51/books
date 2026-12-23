@@ -1,122 +1,81 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <link rel="icon" href="images/favicon.ico" type="image/x-icon">
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Griffin's Book Nook</title>
-  <link rel="stylesheet" href="style.css">
-  <!-- Adding Font Awesome for decorative icons -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <meta name="description" content="The books Griffin Ansel owns, reads and recommends.">
+  <link rel="icon" href="images/favicon.ico" type="image/x-icon">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Besley:wght@700;900&family=Grenze+Gotisch:wght@500;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
+  <link rel="stylesheet" href="style.css?v=9">
+  <script src="site.js?v=9" defer></script>
 </head>
-<body>
+<body class="outside">
+  <a class="skip" href="#main">Skip to the books</a>
   <header>
-    <div class="logo-container">
-      <img src="images/stamp-logo.png" alt="Griffin's Book Nook Logo" class="stamp-logo" style="transform: scale(2);">
-    </div>
-    <h1>Griffin's Home Library</h1>
+    <a class="brand" href="index.html">
+      <img src="images/stamp-logo-small.png" alt="" width="104" height="104">
+      <span>Griffin's Book Nook</span>
+    </a>
+    <nav aria-label="Main">
+      <a href="index.html" aria-current="page">Front window</a>
+      <a href="recommendations.html">Staff picks</a>
+      <a href="library.html">The stacks</a>
+    </nav>
   </header>
-  <nav>
-    <a href="index.html">Home</a>
-    <a href="recommendations.html">Recommendations</a>
-    <a href="library.html">Library</a>
-  </nav>
-  
-  <main>
-    <!-- Welcome Banner -->
-    <div class="ornate-welcome">
-      <div class="ornate-corner top-left"></div>
-      <div class="ornate-corner top-right"></div>
-      <h2>Welcome, Distinguished Reader</h2>
-      <p class="welcome-text">Please peruse this site at your leisure and indulge in the written word. Stephen King once said that books are a uniquely portable magic - herein lie diverse spells!</p>
-      <div class="ornate-corner bottom-left"></div>
-      <div class="ornate-corner bottom-right"></div>
+
+  <main id="main">
+    <div class="street">
+      <img class="roof" src="images/roof.svg" alt="" width="1200" height="300">
+      <div class="storefront">
+        <section class="window" aria-labelledby="essential-heading">
+          <h1 id="essential-heading">The essential five</h1>
+          <ul class="shelf shelf-window" data-books="essentialFive"></ul>
+        </section>
+        <a class="door" href="library.html">
+          <span class="lantern" aria-hidden="true"></span>
+          <span class="door-glass">
+            <span class="door-shelves" aria-hidden="true"></span>
+            <span class="door-sign">Open</span>
+          </span>
+          <span class="door-plate">Come in and browse the stacks</span>
+          <svg class="mushrooms" viewBox="0 0 120 90" aria-hidden="true"><use href="images/curios.svg#mushrooms"/></svg>
+        </a>
+      </div>
     </div>
-    
-    <!-- Featured Book Section -->
-    <section class="featured-book">
-      <h2>Featured Volume</h2>
-      <div class="book-display">
-        <div class="book-frame">
-            <img src="images/thewayofkings.jpg" alt="Cover of The Way of Kings" class="book-cover" style="max-width: 150px; height: auto;">
-          <h3 class="book-title">The Way of Kings</h3>
-          <p class="book-author">Brandon Sanderson</p>
-        </div>
-        <div class="book-notes">
-          <p>"A tale of adventure and magic that captivates from the first page to the last. This series is high fantasy at its best, and more than worthy of a read!"</p>
-          <p class="signature">— Griffin</p>
-        </div>
+
+    <div class="cobbles">
+      <div class="tome">
+        <section class="page" aria-labelledby="ledger-heading">
+          <h2 id="ledger-heading">So far I've read</h2>
+          <p class="page-total"><span data-stat="read"></span> books</p>
+          <p>by <span data-stat="authors"></span> authors. <span data-stat="fiveStars"></span> got five stars, and <span data-stat="nyc"></span> live in New York with me.</p>
+        </section>
+        <section class="page" aria-labelledby="authors-heading">
+          <h2 id="authors-heading">Most-read authors</h2>
+          <ol id="top-authors"></ol>
+        </section>
       </div>
-    </section>
-    
-    <!-- Library Stats -->
-    <section class="library-stats">
-      <h2>The Collection</h2>
-      <div class="stats-container">
-        <div class="stat-card">
-          <i class="fas fa-book-open"></i>
-          <span class="stat-number">243</span>
-          <span class="stat-label">Volumes Collected</span>
-        </div>
-        <div class="stat-card">
-          <i class="fas fa-bookmark"></i>
-          <span class="stat-number">548</span>
-          <span class="stat-label">Books Completed</span>
-        </div>
-        <div class="stat-card">
-          <i class="fas fa-feather"></i>
-          <span class="stat-number">358</span>
-          <span class="stat-label">Beloved Authors</span>
-        </div>
-      </div>
-    </section>
-    
-    <!-- Reading Quote -->
-    <div class="quote-scroll">
+    </div>
+
+    <div class="inside">
+      <section class="bookcase" data-curio="dragon" aria-labelledby="recent-heading">
+        <h2 id="recent-heading">Latest five-star reads</h2>
+        <ul class="shelf" data-books="recentFiveStars" data-show="date"></ul>
+      </section>
       <blockquote>
-        "A reader lives a thousand lives before he dies. The man who never reads lives only one."
-        <cite>— George R.R. Martin</cite>
+        <p>Books are a uniquely portable magic.</p>
+        <cite>Stephen King</cite>
       </blockquote>
     </div>
-
-    <!-- Goodreads Link -->
-    <div class="external-link">
-      <p>Follow me as the pages turn on 
-        <a href="https://www.goodreads.com/user/show/6138655-griffin-ansel" target="_blank" class="goodreads-link">
-          <i class="fas fa-external-link-alt"></i> Goodreads!
-        </a>
-      </p>
-    </div>
+    <p id="load-error" class="notice" role="alert" hidden>The books didn't load. Refresh the page to try again.</p>
+    <noscript><p class="notice">This page needs JavaScript to put the books on the shelves.</p></noscript>
   </main>
-  
-  <footer>
-    &copy; 2025 Griffin Ansel | All rights reserved
-  </footer>
 
-  <script>
-    // Simple script to animate stats counting up
-    document.addEventListener('DOMContentLoaded', function() {
-      const statNumbers = document.querySelectorAll('.stat-number');
-      
-      statNumbers.forEach(element => {
-        const target = parseInt(element.textContent);
-        let count = 0;
-        const duration = 2000; // ms
-        const frameDuration = 1000/60; // 60fps
-        const totalFrames = Math.round(duration/frameDuration);
-        const increment = target/totalFrames;
-        
-        const timer = setInterval(() => {
-          count += increment;
-          if(count >= target) {
-            element.textContent = target;
-            clearInterval(timer);
-          } else {
-            element.textContent = Math.floor(count);
-          }
-        }, frameDuration);
-      });
-    });
-  </script>
+  <footer>
+    <p>Griffin Ansel, New York. Shelved from <a href="https://www.goodreads.com/user/show/6138655-griffin-ansel">my Goodreads</a>.</p>
+  </footer>
 </body>
 </html>

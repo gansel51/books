@@ -1,0 +1,10 @@
+[
+  {"shelf": "Epic fantasy", "books": ["The Way of Kings", "Mistborn: The Final Empire", "The Name of the Wind", "The Shadow of What Was Lost", "The Fellowship of the Ring"]},
+  {"shelf": "Big-idea sci-fi", "books": ["Exhalation", "Stories of Your Life and Others", "The Paper Menagerie and Other Stories", "Project Hail Mary", "The Dark Forest", "Recursion"]},
+  {"shelf": "One more chapter", "books": ["Dungeon Crawler Carl", "Red Rising", "Ready Player One", "11/22/63"]},
+  {"shelf": "The Grisham shelf", "books": ["A Time to Kill", "The Rainmaker", {"title": "The Firm", "author": "John Grisham"}, "Sycamore Row", "Camino Island"]},
+  {"shelf": "Whodunits", "books": ["The Murder of Roger Ackroyd", "And Then There Were None", "Evil Under the Sun"]},
+  {"shelf": "Novels that stuck", "books": ["The Shadow of the Wind", "Lessons in Chemistry", "To Kill a Mockingbird", "East of Eden", "The Lincoln Highway", "Demon Copperhead"]},
+  {"shelf": "True stories", "books": ["Educated", "1776", "The Wager", "The Boys in the Boat", "Just Mercy", "Moneyball"]},
+  {"shelf": "Where it started", "books": ["Harry Potter and the Sorcerer's Stone", "The Ruins of Gorlan", "Fablehaven", "The Lightning Thief"]}
+]

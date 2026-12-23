@@ -1,105 +1,75 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The stacks | Griffin's Book Nook</title>
+  <meta name="description" content="Search and browse Griffin Ansel's library.">
   <link rel="icon" href="images/favicon.ico" type="image/x-icon">
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>My Library</title>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Besley:wght@700;900&family=Grenze+Gotisch:wght@500;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
+  <link rel="stylesheet" href="style.css?v=9">
+  <script src="site.js?v=9" defer></script>
 </head>
 <body>
+  <a class="skip" href="#main">Skip to the books</a>
   <header>
-    <div class="logo-container">
-      <img src="images/stamp-logo.png" alt="Griffin's Book Nook Logo" class="stamp-logo" style="transform: scale(2);">
-    </div>
-    <h1>Griffin's Library</h1>
+    <a class="brand" href="index.html">
+      <img src="images/stamp-logo-small.png" alt="" width="104" height="104">
+      <span>Griffin's Book Nook</span>
+    </a>
+    <nav aria-label="Main">
+      <a href="index.html">Front window</a>
+      <a href="recommendations.html">Staff picks</a>
+      <a href="library.html" aria-current="page">The stacks</a>
+    </nav>
   </header>
-  <nav>
-    <a href="index.html">Home</a>
-    <a href="recommendations.html">Recommendations</a>
-    <a href="library.html">Library</a>
-  </nav>
-  
-  <div class="container">
-    <main>
-      <div class="ornate-welcome">
-        <div class="ornate-corner top-left"></div>
-        <div class="ornate-corner top-right"></div>
-        <div class="ornate-corner bottom-left"></div>
-        <div class="ornate-corner bottom-right"></div>
-        <p class="welcome-text">Welcome to my personal collection of books! Browse through the titles that have shaped my reading journey.</p>
-      </div>
-      
-      <section>
-        <h2>My Bookshelf</h2>
-        
-        <div class="search-container">
-          <input 
-            type="text" 
-            id="search-input" 
-            placeholder="Search for a book title..." 
-            aria-label="Search for books"
-            style="width: 100%; padding: 10px; margin-bottom: 20px; background: rgba(26, 13, 0, 0.6); color: #e8dcc1; border: 1px solid #a67c00;"
-          >
-        </div>
-        
-        <ul id="book-list">
-          <li class="loading">Loading books...</li>
-        </ul>
-      </section>
-    </main>
-  </div>
-  
+
+  <main id="main" class="inside">
+    <div class="page-head">
+      <div class="floating" aria-hidden="true"></div>
+      <h1>The stacks</h1>
+      <p>Pull a spine to see the book.</p>
+    </div>
+    <div class="case-top" data-curio="dragon" aria-hidden="true"></div>
+    <form id="finder" role="search">
+      <label class="field field-search">Search
+        <input type="search" id="search" placeholder="Title, author or series" autocomplete="off">
+      </label>
+      <label class="field">Show
+        <select id="filter">
+          <option value="all">All books</option>
+          <option value="nyc">NYC collection</option>
+          <option value="read">Everything read</option>
+          <option value="favorite">Favorites</option>
+          <option value="five">Five stars</option>
+        </select>
+      </label>
+      <label class="field">Sort by
+        <select id="sort">
+          <option value="author">Author</option>
+          <option value="title">Title</option>
+          <option value="rating">Rating</option>
+          <option value="date">Date read</option>
+        </select>
+      </label>
+      <p id="count" role="status"></p>
+    </form>
+    <ul id="stacks" aria-label="Books"></ul>
+    <p id="empty" class="notice" hidden>No books match. Try a shorter search, or set Show to All books.</p>
+    <dialog id="details" aria-labelledby="details-title">
+      <h2 id="details-title"></h2>
+      <p id="details-author"></p>
+      <dl id="details-facts"></dl>
+      <form method="dialog"><button>Put it back</button></form>
+    </dialog>
+    <p id="load-error" class="notice" role="alert" hidden>The books didn't load. Refresh the page to try again.</p>
+    <noscript><p class="notice">This page needs JavaScript to put the books on the shelves.</p></noscript>
+  </main>
+
   <footer>
-    &copy; 2025 Griffin Ansel | All rights reserved
+    <p>Griffin Ansel, New York. Shelved from <a href="https://www.goodreads.com/user/show/6138655-griffin-ansel">my Goodreads</a>.</p>
   </footer>
-  
-  <script>
-    // Fetch and display books
-    fetch("assets/books.json")
-      .then((response) => {
-        if (!response.ok) {
-          throw new Error('Network response was not ok');
-        }
-        return response.json();
-      })
-      .then((data) => {
-        const list = document.getElementById("book-list");
-        list.innerHTML = "";
-        
-        if (data.length === 0) {
-          list.innerHTML = "<li>No books found in collection.</li>";
-          return;
-        }
-        
-        data.forEach((title) => {
-          const li = document.createElement("li");
-          li.textContent = title;
-          list.appendChild(li);
-        });
-        
-        // Setup search functionality
-        const searchInput = document.getElementById('search-input');
-        searchInput.addEventListener('input', function() {
-          const searchTerm = this.value.toLowerCase();
-          const items = list.getElementsByTagName('li');
-          
-          for (let i = 0; i < items.length; i++) {
-            const bookTitle = items[i].textContent.toLowerCase();
-            if (bookTitle.includes(searchTerm)) {
-              items[i].style.display = '';
-            } else {
-              items[i].style.display = 'none';
-            }
-          }
-        });
-      })
-      .catch((err) => {
-        document.getElementById("book-list").innerHTML =
-          "<li class='error'><i class='fas fa-exclamation-circle'></i> Error loading books. Please try again later.</li>";
-        console.error('Error loading books:', err);
-      });
-  </script>
 </body>
 </html>
